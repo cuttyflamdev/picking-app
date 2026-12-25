@@ -1,0 +1,75 @@
+# Order Picking App
+
+A small web app for warehouse order picking. A picker signs in, opens an order, scans items from a shelf and saves the picks.
+
+The main goal is **not losing or double-counting a scan**, even when the connection drops or two people pick at the same time.
+
+## Features
+
+- Sign in and see the orders that still need picking
+- Scan or type a shelf and a SKU, and see the picked count change straight away
+- Remove a mistaken scan before saving
+- Save many scans at once, and see which ones failed and why
+- Keep unsaved scans after a page refresh
+
+## Built with
+
+- [Next.js](https://nextjs.org) (App Router), React and TypeScript
+- [Supabase](https://supabase.com) for sign-in and the Postgres database
+
+## How it works
+
+1. Each scan gets a unique `idempotency_key` when it is scanned, not when it is saved.
+2. Unsaved scans are kept in the browser (`localStorage`) until they are saved.
+3. **Save** sends them all to one Postgres function, `flush_pick_events`.
+4. The function handles each scan separately, so one bad scan doesn't stop the others. It returns only the ones that failed.
+
+| Problem | How it is handled |
+| --- | --- |
+| The save worked but the reply was lost | Sending it again is safe, because the database skips keys it has already saved |
+| Two pickers want the last item | Stock is checked and reduced in one step, so only one pick succeeds |
+| Two pickers over-pick the same order | The database refuses more than the order needs |
+| The order is cancelled during picking | The database checks the order status for every pick |
+| Items are scanned while a save is running | They stay in the unsaved list for the next save |
+
+The browser checks scans for quick feedback, but the database makes the final decision.
+
+## Security
+
+- Signed-in users can only **read** the product, location, stock and order tables.
+- Picks can only be saved through `flush_pick_events`, which checks the rules.
+- The database records who made each pick from their sign-in, not from a value sent by the browser.
+
+## Run it yourself
+
+You need Node.js and a **new** Supabase project.
+
+1. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor.
+2. Turn off public sign-up, and add a user in the Supabase dashboard.
+3. Add some products, locations, stock and orders.
+4. Create a file called `.env.local`:
+
+   ```bash
+   NEXT_PUBLIC_SUPABASE_URL=your-project-url
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
+   ```
+
+5. Install and start the app, then open http://localhost:3000/login:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+## Known limits
+
+- Unsaved scans stay in one browser, and an order should be open in only one tab at a time.
+- A saved pick can't be undone in the app.
+- An order's status doesn't change by itself when everything is picked.
+
+## Next steps
+
+- Update the order status automatically
+- Improve the layout for phones
+- Add automated tests
+- Add a small AI feature, with test questions to check its answers
