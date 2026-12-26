@@ -2,6 +2,8 @@
 
 A small web app for warehouse order picking. A picker signs in, opens an order, scans items from a shelf and saves the picks.
 
+**Live app:** https://picking-app-one.vercel.app (sign-in required; a demo login is available on request)
+
 The main goal is **not losing or double-counting a scan**, even when the connection drops or two people pick at the same time.
 
 | Tablet | Phone |
