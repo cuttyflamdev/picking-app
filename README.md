@@ -1,5 +1,7 @@
 # Order Picking App
 
+[![Checks](https://github.com/cuttyflamdev/picking-app/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/cuttyflamdev/picking-app/actions/workflows/checks.yml)
+
 A small web app for warehouse order picking. A picker signs in, opens an order, scans items from a shelf and saves the picks.
 
 **Live app:** https://picking-app-one.vercel.app (sign-in required; a demo login is available on request)
@@ -76,7 +78,7 @@ You need Node.js and a **new** Supabase project.
 
 ## Tests
 
-Run `npm test`. The tests check which scans are kept after a save, because a mistake there could lose a pick. They never connect to a real database.
+Run `npm test`. The tests check which scans are kept after a save, because a mistake there could lose a pick. They never connect to a real database. GitHub runs lint and the tests on every push.
 
 ## Known limits
 
