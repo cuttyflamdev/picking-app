@@ -19,12 +19,14 @@ export default function FailedList({
   if (rows.length === 0) return null; // nothing to show
 
   return (
-    <section>
+    <section className="card attention">
       <h2>Scans that need attention</h2>
-      <ul>
+      <ul className="scan-list">
         {rows.map((row) => (
           <li key={row.key}>
-            {row.label}: {row.reason}{" "}
+            <span>
+              <strong>{row.label}</strong>: {row.reason}
+            </span>
             <button
               type="button"
               disabled={isSaving}

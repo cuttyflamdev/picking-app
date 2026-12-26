@@ -15,30 +15,34 @@ export default function ScanForm({ onScan }: ScanFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
-      <p>
-        <label htmlFor="shelf">Shelf</label>
-        <br />
-        <input
-          id="shelf"
-          autoComplete="off"
-          required
-          value={shelf}
-          onChange={(event) => setShelf(event.target.value)}
-        />
-      </p>
-      <p>
-        <label htmlFor="sku">SKU</label>
-        <br />
-        <input
-          id="sku"
-          autoComplete="off"
-          required
-          value={sku}
-          onChange={(event) => setSku(event.target.value)}
-        />
-      </p>
-      <button type="submit">Add item</button>
+    <form className="card form" onSubmit={handleSubmit}>
+      <div className="scan-fields">
+        <div className="field">
+          <label htmlFor="shelf">Shelf</label>
+          <input
+            id="shelf"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            required
+            value={shelf}
+            onChange={(event) => setShelf(event.target.value)}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="sku">SKU</label>
+          <input
+            id="sku"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            required
+            value={sku}
+            onChange={(event) => setSku(event.target.value)}
+          />
+        </div>
+      </div>
+      <button type="submit" className="main-button">Add item</button>
     </form>
   );
 }

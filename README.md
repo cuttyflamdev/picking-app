@@ -4,13 +4,22 @@ A small web app for warehouse order picking. A picker signs in, opens an order, 
 
 The main goal is **not losing or double-counting a scan**, even when the connection drops or two people pick at the same time.
 
+| Tablet | Phone |
+| --- | --- |
+| <img src="docs/order-tablet.jpg" width="480" alt="Order page on a tablet: a failed scan at the top, the scan form on the left and the items on the right"> | <img src="docs/order-phone.jpg" width="240" alt="Order page on a phone: the scan form above the items, with the Save button at the bottom"> |
+
+*Screenshots use test data. One scan was saved, and one failed because the shelf ran out.*
+
 ## Features
 
 - Sign in and see the orders that still need picking
 - Scan or type a shelf and a SKU, and see the picked count change straight away
 - Remove a mistaken scan before saving
 - Save many scans at once, and see which ones failed and why
-- Keep unsaved scans after a page refresh
+- Keep unsaved scans after a page refresh, and see which orders still have some
+- See a picture of each product
+- Sign out safely on shared devices: each person's unsaved scans are kept separate
+- Works on tablets, phones and PCs
 
 ## Built with
 
@@ -30,6 +39,7 @@ The main goal is **not losing or double-counting a scan**, even when the connect
 | Two pickers want the last item | Stock is checked and reduced in one step, so only one pick succeeds |
 | Two pickers over-pick the same order | The database refuses more than the order needs |
 | The order is cancelled during picking | The database checks the order status for every pick |
+| Two people share a device | Unsaved scans are stored per person, and signing out affects every open tab |
 | Items are scanned while a save is running | They stay in the unsaved list for the next save |
 
 The browser checks scans for quick feedback, but the database makes the final decision.
@@ -46,7 +56,7 @@ You need Node.js and a **new** Supabase project.
 
 1. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor.
 2. Turn off public sign-up, and add a user in the Supabase dashboard.
-3. Add some products, locations, stock and orders.
+3. Add some products, locations, stock and orders. For a picture, set `image_url` to an address such as `/products/tea-01.svg`.
 4. Create a file called `.env.local`:
 
    ```bash
@@ -63,13 +73,12 @@ You need Node.js and a **new** Supabase project.
 
 ## Known limits
 
-- Unsaved scans stay in one browser, and an order should be open in only one tab at a time.
+- Unsaved scans stay in one browser on one device, and an order should be open in only one tab at a time.
 - A saved pick can't be undone in the app.
 - An order's status doesn't change by itself when everything is picked.
 
 ## Next steps
 
 - Update the order status automatically
-- Improve the layout for phones
 - Add automated tests
 - Add a small AI feature, with test questions to check its answers

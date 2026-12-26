@@ -3,12 +3,14 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { loadScans, scanStorageKey } from "@/lib/storedScans";
 import { supabase } from "@/lib/supabase";
 
 interface Order {
   id: number;
   order_number: string;
   status: string;
+  unsaved: number; // scans on this device that are not saved yet
 }
 
 export default function OrdersPage() {
@@ -37,7 +39,14 @@ export default function OrdersPage() {
         return;
       }
 
-      setOrders(data);
+      // Add this person's unsaved scans to each order.
+      const userId = auth.session.user.id;
+      const ordersWithUnsaved: Order[] = data.map((order) => ({
+        ...order,
+        unsaved: loadScans(scanStorageKey(userId, String(order.id))).length,
+      }));
+
+      setOrders(ordersWithUnsaved);
       setMessage(data.length === 0 ? "No orders to pick." : "");
     }
 
@@ -45,14 +54,20 @@ export default function OrdersPage() {
   }, [router]);
 
   return (
-    <main>
+    <main className="page">
       <h1>Orders to pick</h1>
       {message && <p role="status">{message}</p>}
-      <ul>
+      <ul className="order-list">
         {orders.map((order) => (
           <li key={order.id}>
-            <Link href={`/orders/${order.id}`}>
-              Order {order.order_number} ({order.status})
+            <Link href={`/orders/${order.id}`} className="card order-link">
+              Order {order.order_number}
+              <span className="order-tags">
+                {order.unsaved > 0 && (
+                  <span className="status unsaved">{order.unsaved} unsaved</span>
+                )}
+                <span className="status">{order.status}</span>
+              </span>
             </Link>
           </li>
         ))}

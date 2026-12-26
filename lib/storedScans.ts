@@ -1,5 +1,12 @@
 import type { PickEvent } from "@/lib/picks";
 
+// Each person's scans are stored separately for each order.
+const PREFIX = "unsaved-scans-";
+
+export function scanStorageKey(userId: string, orderId: string): string {
+  return `${PREFIX}${userId}-${orderId}`;
+}
+
 // localStorage only holds text, so we turn the list into text and back.
 
 export function loadScans(storageKey: string): PickEvent[] {
@@ -9,4 +16,15 @@ export function loadScans(storageKey: string): PickEvent[] {
 
 export function storeScans(storageKey: string, scans: PickEvent[]): void {
   localStorage.setItem(storageKey, JSON.stringify(scans));
+}
+
+// How many scans this person hasn't saved yet, in all their orders.
+export function countStoredScans(userId: string): number {
+  let count = 0;
+  for (const storageKey of Object.keys(localStorage)) {
+    if (storageKey.startsWith(`${PREFIX}${userId}-`)) {
+      count = count + loadScans(storageKey).length;
+    }
+  }
+  return count;
 }

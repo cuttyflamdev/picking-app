@@ -6,7 +6,8 @@
 create table products (
   id bigint generated always as identity primary key,
   sku text not null unique,
-  name text not null
+  name text not null,
+  image_url text  -- address of the picture; null means no picture
 );
 
 create table locations (

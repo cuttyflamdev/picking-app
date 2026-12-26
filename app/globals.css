@@ -1,0 +1,473 @@
+/* ---------- Colors, used everywhere ---------- */
+:root {
+  color-scheme: light;
+  --ink: #17212b;
+  --muted: #52606d;
+  --line: #d5dbe1;
+  --page: #eef1f4;
+  --card: #ffffff;
+  --accent: #ffc52e; /* safety yellow, for the main action */
+  --good: #17663a;
+  --good-soft: #e3f4e9;
+  --bad: #a3271c;
+  --bad-soft: #fdeae7;
+}
+
+/* ---------- Basics ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh; /* at least as tall as the screen */
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #1b6fd1;
+  outline-offset: 2px;
+}
+
+/* ---------- Page frame ---------- */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4rem;
+  padding: 0.5rem 1rem;
+  background: var(--ink);
+  border-bottom: 4px solid var(--accent);
+  color: #ffffff;
+}
+
+.app-name {
+  margin-right: auto; /* pushes the rest to the right */
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* A long email is shortened with "..." so the button always fits. */
+.user-email {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-bar button {
+  flex-shrink: 0;
+  border-color: #ffffff;
+  background: transparent;
+  color: #ffffff;
+}
+
+.top-bar :focus-visible {
+  outline-color: var(--accent);
+}
+
+.page {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem;
+}
+
+.card {
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* ---------- Forms and buttons ---------- */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0 0.875rem;
+  border: 2px solid #8794a1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid #8794a1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.main-button {
+  min-height: 3.25rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+
+button:disabled {
+  background: #e3e7eb;
+  border-color: #e3e7eb;
+  color: #5b6773;
+  cursor: not-allowed;
+}
+
+/* ---------- Messages ---------- */
+.message {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.message:empty {
+  display: none;
+}
+
+.message.good {
+  background: var(--good-soft);
+  color: var(--good);
+}
+
+.message.bad {
+  background: var(--bad-soft);
+  color: var(--bad);
+}
+
+/* ---------- Sign-in page ---------- */
+.sign-in {
+  width: 100%;
+  max-width: 26rem;
+  margin: 4vh auto 0;
+  padding: 1.5rem;
+}
+
+.sign-in h1 {
+  margin-bottom: 1.25rem;
+}
+
+.sign-in .message {
+  margin-top: 1rem;
+}
+
+/* ---------- Orders page ---------- */
+.order-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.order-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.order-link:hover {
+  border-color: var(--ink);
+}
+
+.status {
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--page);
+  color: var(--muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.order-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.375rem;
+}
+
+.unsaved {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ---------- Order page ---------- */
+/* Fills the screen, so the save bar always sits on the bottom edge. */
+.page.order-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-bottom: 0;
+}
+
+.order-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.progress {
+  display: grid;
+  gap: 0.375rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+progress {
+  width: 100%;
+  height: 0.75rem;
+  accent-color: var(--good);
+}
+
+/* Phones: one column, in this order. */
+.order-layout {
+  display: grid;
+  grid-template-areas:
+    "scan"
+    "items"
+    "unsaved";
+  gap: 1rem;
+}
+
+.scan-area {
+  grid-area: scan;
+}
+
+.items-area {
+  grid-area: items;
+  align-self: start;
+  min-width: 0;
+}
+
+.unsaved-area {
+  grid-area: unsaved;
+}
+
+.scan-area,
+.unsaved-area {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.scan-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+th:last-child,
+td:last-child {
+  text-align: right;
+}
+
+.product-image {
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.no-image {
+  display: grid;
+  place-items: center;
+  border: 1px dashed #8794a1;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.product-name {
+  font-weight: 700;
+}
+
+.sku {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.count {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.done {
+  color: var(--good);
+}
+
+.scan-list {
+  padding: 0;
+  list-style: none;
+}
+
+.scan-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.scan-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.attention {
+  border-color: var(--bad);
+  border-left-width: 6px;
+}
+
+.attention h2 {
+  color: var(--bad);
+}
+
+/* Stays at the bottom of the screen while you scroll. */
+.save-bar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: auto -1rem 0;
+  padding: 0.75rem 1rem;
+  background: var(--card);
+  border-top: 2px solid var(--ink);
+}
+
+.save-bar .message {
+  flex-basis: 100%;
+  padding: 0.375rem 0.75rem;
+}
+
+.save-bar .main-button {
+  min-width: 9rem;
+}
+
+/* ---------- Tablets and PCs: two columns ---------- */
+@media (min-width: 46rem) {
+  .page {
+    padding: 1.75rem 1.5rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .order-layout {
+    grid-template-columns: minmax(17rem, 22rem) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "scan items"
+      "unsaved items";
+  }
+
+  th,
+  td {
+    padding: 0.875rem 0.5rem;
+  }
+
+  .product-image {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .save-bar {
+    margin: auto 0 0;
+    padding: 0.875rem 1.25rem;
+    border: 2px solid var(--ink);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+  }
+}

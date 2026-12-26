@@ -11,20 +11,25 @@ interface UnsavedListProps {
 }
 
 export default function UnsavedList({ rows, isSaving, onRemove }: UnsavedListProps) {
+  if (rows.length === 0) return null; // nothing to show
+
   return (
-    <ul>
-      {rows.map((row) => (
-        <li key={row.key}>
-          {row.label}{" "}
-          <button
-            type="button"
-            disabled={isSaving}
-            onClick={() => onRemove(row.key)}
-          >
-            Remove
-          </button>
-        </li>
-      ))}
-    </ul>
+    <section className="card">
+      <h2>Not saved yet</h2>
+      <ul className="scan-list">
+        {rows.map((row) => (
+          <li key={row.key}>
+            {row.label}
+            <button
+              type="button"
+              disabled={isSaving}
+              onClick={() => onRemove(row.key)}
+            >
+              Remove
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
