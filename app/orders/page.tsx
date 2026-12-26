@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { loadScans, scanStorageKey } from "@/lib/storedScans";
+import {
+  loadScans,
+  ordersWithStoredScans,
+  scanStorageKey,
+} from "@/lib/storedScans";
 import { supabase } from "@/lib/supabase";
 
 interface Order {
@@ -27,11 +31,15 @@ export default function OrdersPage() {
         return;
       }
 
-      // Only orders that still need picking.
+      // Orders that still need picking, plus any order where this person
+      // has unsaved scans, even if someone else has finished it.
+      const userId = auth.session.user.id;
+      const orderIds = ordersWithStoredScans(userId).join(",");
+
       const { data, error } = await supabase
         .from("orders")
         .select("id, order_number, status")
-        .in("status", ["processing", "picking"])
+        .or(`status.in.(processing,picking),id.in.(${orderIds})`)
         .order("order_number");
 
       if (error) {
@@ -40,7 +48,6 @@ export default function OrdersPage() {
       }
 
       // Add this person's unsaved scans to each order.
-      const userId = auth.session.user.id;
       const ordersWithUnsaved: Order[] = data.map((order) => ({
         ...order,
         unsaved: loadScans(scanStorageKey(userId, String(order.id))).length,

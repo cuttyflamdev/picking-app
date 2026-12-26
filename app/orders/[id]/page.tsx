@@ -248,9 +248,11 @@ export default function OrderPage() {
 
           <div className="order-layout">
             <div className="scan-area">
-              {canPick ? (
-                <ScanForm onScan={handleScan} />
-              ) : (
+              {canPick && <ScanForm onScan={handleScan} />}
+              {order.status === "picked" && (
+                <p className="message good">This order is fully picked.</p>
+              )}
+              {!canPick && order.status !== "picked" && (
                 <p className="message bad">This order can&apos;t be picked.</p>
               )}
               <p role="status" className={`message ${scanMessage?.type}`}>

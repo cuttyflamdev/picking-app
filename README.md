@@ -40,6 +40,7 @@ The main goal is **not losing or double-counting a scan**, even when the connect
 | The save worked but the reply was lost | Sending it again is safe, because the database skips keys it has already saved |
 | Two pickers want the last item | Stock is checked and reduced in one step, so only one pick succeeds |
 | Two pickers over-pick the same order | The database refuses more than the order needs |
+| Two pickers finish the same order at once | Saves for one order take turns, so the last one sees every pick and marks the order as picked |
 | The order is cancelled during picking | The database checks the order status for every pick |
 | Two people share a device | Unsaved scans are stored per person, and signing out affects every open tab |
 | Items are scanned while a save is running | They stay in the unsaved list for the next save |
@@ -77,10 +78,8 @@ You need Node.js and a **new** Supabase project.
 
 - Unsaved scans stay in one browser on one device, and an order should be open in only one tab at a time.
 - A saved pick can't be undone in the app.
-- An order's status doesn't change by itself when everything is picked.
 
 ## Next steps
 
-- Update the order status automatically
 - Add automated tests
 - Add a small AI feature, with test questions to check its answers

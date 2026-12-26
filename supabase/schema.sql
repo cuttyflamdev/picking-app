@@ -71,6 +71,7 @@ returns text
 language plpgsql
 as $$
 declare
+  v_order_id bigint;
   v_product_id bigint;
   v_status text;
 begin
@@ -82,12 +83,13 @@ begin
     return 'duplicate';
   end if;
 
-  -- "for share" stops the order from being changed until this pick is finished.
-  select oi.product_id, o.status into v_product_id, v_status
+  -- "for update" makes other saves for the same order wait until this one is
+  -- finished, so the last save always sees every pick.
+  select o.id, oi.product_id, o.status into v_order_id, v_product_id, v_status
   from order_items oi
   join orders o on o.id = oi.order_id
   where oi.id = p_order_item_id
-  for share of o;
+  for update of o;
 
   if v_status not in ('processing', 'picking') then
     raise exception 'Order is %', v_status using errcode = 'IS002';
@@ -104,6 +106,16 @@ begin
   update order_items
   set picked_qty = picked_qty + p_qty
   where id = p_order_item_id;
+
+  -- Is anything in this order still missing?
+  if exists (
+    select 1 from order_items
+    where order_id = v_order_id and picked_qty < req_qty
+  ) then
+    update orders set status = 'picking' where id = v_order_id;
+  else
+    update orders set status = 'picked' where id = v_order_id;
+  end if;
 
   return 'ok';
 end;
