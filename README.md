@@ -74,6 +74,10 @@ You need Node.js and a **new** Supabase project.
    npm run dev
    ```
 
+## Tests
+
+Run `npm test`. The tests check which scans are kept after a save, because a mistake there could lose a pick. They never connect to a real database.
+
 ## Known limits
 
 - Unsaved scans stay in one browser on one device, and an order should be open in only one tab at a time.
@@ -81,5 +85,5 @@ You need Node.js and a **new** Supabase project.
 
 ## Next steps
 
-- Add automated tests
+- Add automated tests for the database rules
 - Add a small AI feature, with test questions to check its answers

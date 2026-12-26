@@ -50,13 +50,15 @@ export function explainFailure(failScan: FailedScan): string {
 export function scansStillUnsaved(
   unsaved: PickEvent[],
   sent: PickEvent[],
-  failed: FailedScan[]
+  failed: FailedScan[],
 ): PickEvent[] {
   const stillUnsaved: PickEvent[] = [];
 
   for (const scan of unsaved) {
     // Question 1: did we send this scan?
-    const wasSent = sent.some((s) => s.idempotency_key === scan.idempotency_key);
+    const wasSent = sent.some(
+      (s) => s.idempotency_key === scan.idempotency_key,
+    );
 
     if (!wasSent) {
       stillUnsaved.push(scan); // scanned during the save, so keep it
@@ -64,7 +66,9 @@ export function scansStillUnsaved(
     }
 
     // Question 2: did this scan fail?
-    const failure = failed.find((f) => f.idempotency_key === scan.idempotency_key);
+    const failure = failed.find(
+      (f) => f.idempotency_key === scan.idempotency_key,
+    );
 
     if (failure !== undefined && canRetry(failure)) {
       stillUnsaved.push(scan); // failed, but can be retried, so keep it
