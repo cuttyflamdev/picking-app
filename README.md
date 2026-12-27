@@ -90,6 +90,10 @@ The database tests run `supabase/schema.sql` on a temporary Postgres that starts
 - Unsaved scans stay in one browser on one device, and an order should be open in only one tab at a time.
 - A saved pick can't be undone in the app.
 
-## Next steps
+## Before using it in a real warehouse
 
-- Add a small AI feature, with test questions to check its answers
+This project is finished as a small demo. To pick real orders, it would also need:
+
+- Orders brought in from sales platforms such as Shopify, WooCommerce, Amazon and TikTok Shop, with stock kept in sync
+- Items sorted by shelf, so a picker walks through the warehouse once
+- Testing with a real barcode scanner
