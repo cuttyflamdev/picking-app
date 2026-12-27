@@ -78,7 +78,12 @@ You need Node.js and a **new** Supabase project.
 
 ## Tests
 
-Run `npm test`. The tests check which scans are kept after a save, because a mistake there could lose a pick. They never connect to a real database. GitHub runs lint and the tests on every push.
+Run `npm test`. GitHub also runs lint and the tests on every push.
+
+- **App:** which scans are kept after a save, because a mistake there could lose a pick.
+- **Database:** stock, duplicate scans, order status, permissions, and two pickers saving at the same moment.
+
+The database tests run `supabase/schema.sql` on a temporary Postgres that starts empty and is removed afterwards. They never connect to a real database.
 
 ## Known limits
 
@@ -87,5 +92,4 @@ Run `npm test`. The tests check which scans are kept after a save, because a mis
 
 ## Next steps
 
-- Add automated tests for the database rules
 - Add a small AI feature, with test questions to check its answers
